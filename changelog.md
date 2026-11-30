@@ -1,4 +1,9 @@
-## Version 1.4.21 - 18 nov 2026
+## Version 1.4.23 - 30 nov 2026
+##### Improvements
+- categoria modulistica gestione e colori
+- recordUpdate troncato possibile log troppo lungo per il contenuto
+
+## Version 1.4.22 - 18 nov 2026
 ##### Improvements
 - buoni pasto aggiunti corsi di recupero in itinere
 

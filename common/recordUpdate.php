@@ -17,7 +17,10 @@ if(isset($_POST)) {
 
     if ($id > 0) {
         dbExec("UPDATE $table SET $nome = '$valore' WHERE id = '$id'");
-        info("aggiornato $table id=$id nome=$nome valore=$valore");
+
+        // tronca il risultato se troppo lungo per il log
+        $troncata = substr($valore ?? 'null', 0, 256);
+        info("aggiornato $table id=$id nome=$nome valore=$troncata");
     }
 }
 ?>

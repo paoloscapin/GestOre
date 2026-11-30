@@ -18,6 +18,7 @@
 
 <?php if(getSettingsValue('config','modulisticaDocenti', false)) : ?>
 			<a href="<?php echo $__application_base_path; ?>/modulistica/modulistica.php" class="btn btn-default navbar-btn btn-lightblue4" role="button"><span class="glyphicon glyphicon-tag"></span>&ensp;Modulistica </a>
+			<a href="<?php echo $__application_base_path; ?>/modulistica/categoria.php" class="btn btn-default navbar-btn btn-yellow4" role="button"><span class="glyphicon glyphicon-tag"></span>&ensp;Categorie </a>
 <?php endif; ?>
 		</ul>
 		<ul class="nav navbar-nav navbar-right top-navbar-nav">

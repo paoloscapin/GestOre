@@ -56,8 +56,7 @@ foreach(dbGetAll("SELECT * FROM modulistica_categoria ORDER BY posizione;") as $
     $categoriaColore = $categoria["colore"];
 
     echo('<div class="table-wrapper"><table id="modulistica_docenti_table" class="table table-bordered table-striped table-green">
-        <thead> <tr> <th class="text-center col-md-12" style="'.$categoriaColore.'" >'.$categoriaNome.'</th> </tr> </thead> <tbody>');
-
+        <thead> <tr> <th class="text-center col-md-12" style="background-color: '.$categoriaColore.';" >'.$categoriaNome.'</th> </tr> </thead> <tbody>');
 
     foreach(dbGetAll("SELECT * FROM modulistica_template WHERE modulistica_template.valido = true AND modulistica_template.modulistica_categoria_id = $categoriaId ORDER BY posizione;") as $template) {
         $template_id = $template['id'];
