@@ -37,11 +37,11 @@ if(isset($_POST)) {
     $openTabMode = getSettingsValue('interfaccia','apriDocenteInNuovoTab', false) ? '_blank' : '_self';
 
     // Design initial table header
-    $data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+    $data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
                         <tr>
                             <th>Docente</th>
                             <th class="text-center">Ore</th>
-                        </tr>';
+                        </tr></thead><tbody>';
 
     $query = "SELECT SUM($tabella.ore), docente.* FROM $tabella
     INNER JOIN ore_previste_tipo_attivita ON ore_previste_tipo_attivita.id = $tabella.ore_previste_tipo_attivita_id
@@ -66,7 +66,7 @@ if(isset($_POST)) {
         $totale += $oreDocente;
     }
 
-    $data .= '<tfoot><tr class="warning"><td class="text-center"><strong>Torale:</strong></td><td class="text-center"><strong>'.$totale.'</strong></td></tr></tfoot>';
+    $data .= '</tbody><tfoot><tr class="warning"><td class="text-center"><strong>Torale:</strong></td><td class="text-center"><strong>'.$totale.'</strong></td></tr></tfoot>';
     $data .= '</table></div>';
     echo $data;
 }

@@ -12,14 +12,14 @@ require_once '../common/checkSession.php';
 $soloOggi = $_GET["soloOggi"];
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
                         <th>Data</th>
                         <th>Cognome</th>
 						<th>Nome</th>
 						<th>Ora</th>
 						<th></th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = "	SELECT
 				sostituzione_docente.id AS local_sostituzione_docente_id,
@@ -44,7 +44,7 @@ foreach(dbGetAll($query) as $row) {
 	if ($nuovaData != $lastData) {
 		$lastData = $nuovaData;
 		$data .= '<tr>
-				<th colspan="5">'.$dataSostituzione.'</th>
+				<td class="text-left" colspan="5" style="text-align: left !important;"><strong>'.$dataSostituzione.'</strong></td>
 			</tr>';
 	}
 	$data .= '<tr>
@@ -60,6 +60,6 @@ foreach(dbGetAll($query) as $row) {
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>

@@ -19,7 +19,7 @@ foreach(dbGetAll("SELECT * FROM modulistica_categoria ORDER BY posizione;") as $
     $categoriaColore = $categoria["colore"];
 
     $data .= '<div class="table-wrapper"><table id="modulistica_docenti_table" class="table table-bordered table-striped table-green">
-        <thead> <tr style="background-color: '.$categoriaColore.';" >';
+        <thead> <tr style="background-color: '.$categoriaColore.' !important;" >';
     if ($primaRiga) {
         $primaRiga = false;
         $data .= '

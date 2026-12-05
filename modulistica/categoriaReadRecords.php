@@ -10,13 +10,13 @@
 require_once '../common/checkSession.php';
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th>Nome</th>
 						<th>Colore</th>
 						<th>Posizione</th>
 						<th>Modifica</th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = "	SELECT * FROM modulistica_categoria order by posizione ; ";
 
@@ -35,6 +35,6 @@ foreach(dbGetAll($query) as $row) {
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>

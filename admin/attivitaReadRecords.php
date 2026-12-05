@@ -10,7 +10,7 @@
 require_once '../common/checkSession.php';
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th class="col-md-1 text-left">Categoria</th>
 						<th class="col-md-2 text-left">Nome</th>
@@ -23,7 +23,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th class="col-md-1 text-left">Inserito da docente</th>
 						<th class="col-md-1 text-left">Da Rendicontare</th>
 						<th class="col-md-1 text-left"></th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = "	SELECT
 				ore_previste_tipo_attivita.id AS local_ore_previste_tipo_attivita_id,
@@ -49,13 +49,13 @@ foreach(dbGetAll($query) as $row) {
 	$data .= '<td class="text-center"><input type="checkbox" disabled data-toggle="toggle" data-onstyle="primary" id="da_rendicontare" ' . ($row['da_rendicontare']? 'checked ' : '').'></td>';
 	$data .='
 		<td class="text-center">
-		<button onclick="attivitaGetDetails('.$row['local_ore_previste_tipo_attivita_id'].')" class="btn btn-warning btn-xs"><span class="glyphicon glyphicon-pencil"></button>
-		<button onclick="attivitaDelete('.$row['local_ore_previste_tipo_attivita_id'].', \''.$row['nome'].'\')" class="btn btn-danger btn-xs"><span class="glyphicon glyphicon-trash"></button>
+			<button onclick="attivitaGetDetails('.$row['local_ore_previste_tipo_attivita_id'].')" class="btn btn-warning btn-xs"><span class="glyphicon glyphicon-pencil"></button>
+			<button onclick="attivitaDelete('.$row['local_ore_previste_tipo_attivita_id'].', \''.$row['nome'].'\')" class="btn btn-danger btn-xs"><span class="glyphicon glyphicon-trash"></button>
 		</td>
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>
 

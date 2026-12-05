@@ -13,8 +13,7 @@ require_once '../common/connect.php';
 require_once '../studente/richiestaUtil.php';
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
-					<thead>
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th class="text-left col-md-1">Classe</th>
 						<th class="text-left col-md-1">Data</th>
@@ -25,8 +24,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th class="text-center col-md-1">Stato</th>
 						<th class="text-center col-md-1">O.d.G. / verbale</th>
 						<th class="text-center col-md-1">Approva</th>
-					</tr>
-					</thead>';
+					</tr></thead><tbody>';
 
 foreach(dbGetAll("SELECT richiesta_assemblea.id AS richiesta_id, richiesta_assemblea.*, docente.* FROM `richiesta_assemblea` INNER JOIN docente ON docente.id = richiesta_assemblea.docente_id WHERE anno_scolastico_id = $__anno_scolastico_corrente_id ORDER BY data_assemblea DESC ; ") as $richiesta) {
 	$richiesta_id = $richiesta['richiesta_id'];
@@ -74,7 +72,7 @@ foreach(dbGetAll("SELECT richiesta_assemblea.id AS richiesta_id, richiesta_assem
 	$data .='</td>';
 	$data .='</tr>';
 }
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 
 echo $data;
 ?>

@@ -14,8 +14,7 @@ require_once '../common/connect.php';
 $ancheCancellati = $_GET["ancheCancellati"];
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
-					<thead>
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th class="text-center col-md-3">Cognome</th>
 						<th class="text-center col-md-3">Nome</th>
@@ -23,8 +22,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th class="text-center col-md-1">Classe</th>
 						<th class="text-center col-md-1">Anno</th>
 						<th class="text-center col-md-1"></th>
-					</tr>
-					</thead>';
+					</tr></thead><tbody>';
 
 $query = "SELECT * FROM studente ";
 
@@ -50,7 +48,7 @@ foreach(dbGetAll($query) as $row) {
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 
 echo $data;
 ?>

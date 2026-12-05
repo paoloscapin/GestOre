@@ -1,3 +1,7 @@
+## Version 1.4.24 - 5 dic 2026
+##### Improvements
+- riviste tabelle e css per layout e scroll
+
 ## Version 1.4.23 - 30 nov 2026
 ##### Improvements
 - categoria modulistica gestione e colori

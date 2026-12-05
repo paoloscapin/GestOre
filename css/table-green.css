@@ -20,16 +20,18 @@
 	margin: 7px;
 }
 
+/*
 .table-green thead th:last-child,
 .table-green tfoot th:last-child,
 .table-green tbody td:last-child {
 	border: 0;
 }
+*/
 
 /* Table Header */
 .table-green thead th {
 	border-right: 1px solid #c7ecc7;
-	text-transform: uppercase;
+	text-transform: none;
 }
 
 /* Table Body */
@@ -38,10 +40,10 @@
 	border-right: 1px solid #c7ecc7;
 }
 .table-green tbody tr:nth-child(odd) td {
-	background-color: #f4fff7;
+	background-color: #dbffe5;
 }
 .table-green tbody tr:nth-child(even) td {
-	background-color: #dbffe5;
+	background-color: #f4fff7;
 }
 
 .table-green tbody td:last-child {
@@ -49,7 +51,6 @@
 }
 .table-green tbody tr:hover td {
 	background-color: #ffffa2;
-	border-color: #ffff0f;
 }
 
 /* Table Footer */

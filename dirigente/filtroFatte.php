@@ -60,6 +60,8 @@ require_once '../common/connect.php';
 	$ordinamentoOptionList .= '<option value="2">Alfabetico</option>';
 ?>
 
+<div class="panel panel-teal4">
+<div class="panel-heading container-fluid">
 <div class="row">
 	<div class="col-md-6">
 	   <div class="form-group tipo_attivita_selector text-center">
@@ -80,10 +82,17 @@ require_once '../common/connect.php';
 		</div>
 	</div>
 </div>
-
-<div class="panel panel-teal4">
-	<div class="records_content"></div>
 </div>
+
+<div class="panel-body">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="records_content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- <div class="panel-footer"></div> -->
 </div>
 
 </body>

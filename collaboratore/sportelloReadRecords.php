@@ -19,8 +19,7 @@ $materia_filtro_id = $_GET["materia_filtro_id"];
 $direzioneOrdinamento="ASC";
 
 // Design initial table header (Rossa la colonna Iscrizione)
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
-					<thead>
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th class="text-center col-md-1">Data</th>
 						<th class="text-center col-md-1">Ora</th>
@@ -30,8 +29,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th class="text-center col-md-1">Luogo</th>
 						<th class="text-center col-md-1">Classe</th>
 						<th class="text-center col-md-1">Studenti</th>
-					</tr>
-					</thead>';
+					</tr></thead><tbody>';
 
 $query = "	SELECT
 				sportello.id AS sportello_id,
@@ -129,7 +127,7 @@ foreach($resultArray as $row) {
 		<td data-toggle="tooltip" data-placement="left" data-html="true" title="'.$studenteTip.'">'.$row['numero_studenti'].'</td>
 		</tr>';
 }
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 
 echo $data;
 ?>

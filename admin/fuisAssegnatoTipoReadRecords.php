@@ -12,13 +12,13 @@ require_once '../common/checkSession.php';
 $soloAttivi = $_GET["soloAttivi"];
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
             <tr>
                 <th class="text-center col-md-8">Nome</th>
                 <th class="text-center col-md-2">Citrix</th>
                 <th class="text-center col-md-1">Attivo</th>
                 <th class="text-center col-md-1">Modifica</th>
-            </tr>';
+            </tr></thead><tbody>';
 
 $query = "	SELECT
 				fuis_assegnato_tipo.id AS local_id,
@@ -51,7 +51,6 @@ foreach(dbGetAll($query) as $row) {
             </tr>';
 }
 
-$data .= '
-        </table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>

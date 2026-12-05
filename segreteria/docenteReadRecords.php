@@ -20,7 +20,7 @@ $soloAttivi = $_GET["soloAttivi"];
 
 // Design initial table header
 $data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
-					<tr>
+					<thead><tr>
 						<th>Cognome</th>
 						<th>Nome</th>
 						<th>Email</th>
@@ -32,7 +32,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th>Attivo</th>
 						<th>Profilo</th>
 						<th>Modifica</th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = "SELECT docente.id AS local_docente_id, docente.*, profilo_docente.* FROM docente LEFT OUTER JOIN profilo_docente ON docente.id = profilo_docente.docente_id AND profilo_docente.anno_scolastico_id = $__anno_scolastico_corrente_id ";
 
@@ -78,7 +78,7 @@ foreach(dbGetAll($query) as $row) {
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>
 

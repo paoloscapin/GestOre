@@ -539,3 +539,49 @@ color: #333;
     background-color: #ffffff !important;
     opacity: 1; /* Evita l'effetto sbiadito di Bootstrap 3 */
 }
+
+/* 1. Rimuovi eventuale overflow che blocca lo sticky sul wrapper */
+.table-wrapper {
+    overflow: visible !important;
+}
+
+/* 2. Blocca la barra blu "Gestione Docenti" subito sotto la navbar (che è alta ~50-60px) */
+.panel > .panel-heading {
+    position: sticky;
+    top: 50px; /* Regola questo valore (es. 50px o 60px) se la navbar copre leggermente il titolo */
+    z-index: 100;
+}
+
+/* 3. Blocca i titoli delle colonne (Cognome, Nome, Email...) subito sotto il panel-heading */
+.table-wrapper table tr:first-child th {
+    position: sticky;
+    top: 92px; /* Altezza navbar (50px) + altezza panel-heading (~42px) */
+    z-index: 90;
+    /* Assicurati che abbia uno sfondo pieno (eredita o imposta il verde di table-green.css) */
+    background-color: #2e7d32; /* Metti qui il colore esatto dell'intestazione di table-green.css */
+    color: #ffffff;
+}
+
+.panel > .panel-heading .bootstrap-select > .dropdown-toggle {
+    padding: 0 22px 0 6px; /* Zero padding sopra e sotto per lasciare spazio al testo */
+    font-size: 14px;       /* Puoi mettere 13px o 14px (uguale al resto dell'intestazione) */
+    line-height: 20px;     /* Centra verticalmente il testo dentro i 22px (20px + 2px di bordo) */
+    height: 22px;
+    margin-top: -2px;
+    margin-bottom: -2px;
+}
+
+.panel > .panel-heading .control-label {
+    padding-top: 1px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* Assicura che il menu a tendina aperto resti sopra all'intestazione sticky della tabella */
+.panel > .panel-heading .bootstrap-select .dropdown-menu {
+    z-index: 1050;
+}
+
+.table-wrapper table thead tr[style*="background-color"] th {
+    background-color: inherit !important;
+}

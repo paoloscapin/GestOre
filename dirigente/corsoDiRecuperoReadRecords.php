@@ -110,13 +110,13 @@ require_once '../common/checkSession.php';
 	<div class="col-md-4">
 ';
 	$data .= '
-		<div class="table-wrapper"><table class="table table-bordered table-striped">
+		<div class="table-wrapper"><table class="table table-bordered table-striped"><thead>
 						<tr>
 							<th>cognome</th>
 							<th>nome</th>
 							<th>classe</th>
 							<th>presente</th>
-						</tr>';
+						</tr></thead><tbody>';
 
 			$query = "	SELECT
 							studente_partecipa_lezione_corso_di_recupero.id AS studente_partecipa_lezione_corso_di_recupero_id,
@@ -152,7 +152,7 @@ require_once '../common/checkSession.php';
 					';
 			}
 
-		$data .= '</table></div>
+		$data .= '</tbody></table></div>
 	</div>
 </div>
 <div class="panel-footer text-center">

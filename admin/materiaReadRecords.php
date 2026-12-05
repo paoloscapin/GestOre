@@ -10,12 +10,12 @@
 require_once '../common/checkSession.php';
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th>Nome</th>
 						<th>codice</th>
 						<th>Modifica</th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = "	SELECT
 				materia.id AS local_id,
@@ -32,13 +32,13 @@ foreach(dbGetAll($query) as $row) {
 		';
 	$data .='
 		<td>
-		<button onclick="materiaGetDetails('.$row['local_id'].')" class="btn btn-warning btn-xs"><span class="glyphicon glyphicon-pencil"></button>
-		<button onclick="materiaDelete('.$row['local_id'].', \''.$row['nome'].'\')" class="btn btn-danger btn-xs"><span class="glyphicon glyphicon-trash"></button>
+			<button onclick="materiaGetDetails('.$row['local_id'].')" class="btn btn-warning btn-xs"><span class="glyphicon glyphicon-pencil"></button>
+			<button onclick="materiaDelete('.$row['local_id'].', \''.$row['nome'].'\')" class="btn btn-danger btn-xs"><span class="glyphicon glyphicon-trash"></button>
 		</td>
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>
 

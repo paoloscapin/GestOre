@@ -10,7 +10,7 @@
 require_once '../common/checkSession.php';
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th>Username</th>
 						<th>Cognome</th>
@@ -18,7 +18,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th>ruolo</th>
 						<th>email</th>
 						<th></th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = "	SELECT
 				utente.id AS local_id,
@@ -44,7 +44,7 @@ foreach(dbGetAll($query) as $row) {
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>
 
