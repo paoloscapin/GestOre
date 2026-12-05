@@ -17,7 +17,7 @@ $mese_a = $_GET["mese_a"];
 $direzioneOrdinamento="ASC";
 
 // Design initial table header
-$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green">
+$data = '<div class="table-wrapper"><table class="table table-bordered table-striped table-green"><thead>
 					<tr>
 						<th class="col-md-1 text-left">Tipo</th>
 						<th class="col-md-2 text-left">Docente</th>
@@ -25,7 +25,7 @@ $data = '<div class="table-wrapper"><table class="table table-bordered table-str
 						<th class="col-md-1 text-left">ora</th>
 						<th class="col-md-1 text-left">numero ore</th>
 						<th class="col-md-5 text-left">dettaglioo</th>
-					</tr>';
+					</tr></thead><tbody>';
 
 $query = buoniPastoCreateQuery($mese_da, $mese_a, $docente_id);
 
@@ -41,6 +41,6 @@ foreach(dbGetAll($query) as $row) {
 		</tr>';
 }
 
-$data .= '</table></div>';
+$data .= '</tbody></table></div>';
 echo $data;
 ?>
