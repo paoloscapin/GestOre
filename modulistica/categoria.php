@@ -20,7 +20,7 @@ require_once '../common/checkSession.php';
 
 require_once '../common/header-common.php';
 require_once '../common/style.php';
-ruoloRichiesto('dirigente');
+ruoloRichiesto('modulistica');
 ?>
 
 <link rel="stylesheet" href="<?php echo $__application_base_path; ?>/css/table-green-4.css">
